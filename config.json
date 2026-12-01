@@ -1,0 +1,71 @@
+{
+  "_about": [
+    "Settings to edit before running: where your data are, which reservoirs to process, your accounts.",
+    "Everything else (method settings, folder layout under the data directory) is in configs/defaults.json;",
+    "any key of that file can be overridden here. ${data_dir} and ${repo_dir} are filled in when the file is read."
+  ],
+  "extends": "configs/defaults.json",
+  "paths": {
+    "_about": "All inputs and outputs live under this folder (see the README for its layout).",
+    "data_dir": "${repo_dir}/data"
+  },
+  "reservoirs": {
+    "_about": [
+      "Polygon file of the reservoirs (any format GeoPandas reads) and the fields that identify them.",
+      "A reservoir's ID in every command and output folder is slug_template filled with id_field and the first",
+      "non-empty of name_fields, e.g. 1280_lake-buchanan. filter is an optional pandas query on the attribute table."
+    ],
+    "dataset": "grand",
+    "path": "${data_dir}/reservoirs/reservoirs.fgb",
+    "id_field": "GRAND_ID",
+    "name_fields": [
+      "RES_NAME",
+      "DAM_NAME"
+    ],
+    "slug_template": "{id}_{name}",
+    "filter": null
+  },
+  "selection": {
+    "_about": "Reservoirs to process. An empty list means every reservoir in the polygon file.",
+    "reservoirs": [
+      "1280_lake-buchanan"
+    ]
+  },
+  "earth_engine": {
+    "_about": [
+      "Google Earth Engine cloud project used for the JRC and ERA5-Land exports, and the Google Drive folders",
+      "the exports are written to. Run `earthengine authenticate` once before the first export."
+    ],
+    "project": "your-earth-engine-project",
+    "jrc_drive_folder": "grove_jrc_occurrence",
+    "era5_drive_folder": "grove_era5"
+  },
+  "analysis": {
+    "_about": [
+      "insitu_dir: one CSV per reservoir, named <reservoir ID>.csv, with the columns date, area_skm, elevation_m,",
+      "storage_km3, datum. swot_lake_ids_csv: a table with the columns reservoir_id, pld_id (SWOT Prior Lake Database)."
+    ],
+    "insitu_dir": "${data_dir}/validation/in_situ",
+    "swot_lake_ids_csv": "${data_dir}/validation/swot_lake_ids.csv",
+    "swot_dir": "${data_dir}/validation/swot",
+    "output_dir": "${data_dir}/analysis",
+    "models_dir": "${repo_dir}/models"
+  },
+  "download": {
+    "_about": "Parallel downloads. The Earthdata login is read from ~/.netrc, not from this file.",
+    "n_workers": 8
+  },
+  "preprocess": {
+    "n_workers": 4
+  },
+  "prepare": {
+    "n_workers": 4
+  },
+  "algorithm": {
+    "_about": "Scenes of a reservoir processed in parallel.",
+    "scene_max_workers": 4
+  },
+  "s1_aggregation": {
+    "n_workers": 4
+  }
+}

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "GROVE v0.1: cloud-corrected OPERA reservoir area and SWOT-based storage change"
+abstract: >-
+  Processing code and a tutorial for the Global Reservoir Observations of Volume Change
+  and Extent (GROVE) dataset: shoreline-constrained cloud correction of OPERA DSWx
+  reservoir area, scene quality and uncertainty, and area-elevation curves and relative
+  storage change with SWOT.
+authors:
+  - family-names: Yadav
+    given-names: Anshul
+    affiliation: "Zachry Department of Civil Engineering, Texas A&M University"
+  - family-names: Gao
+    given-names: Huilin
+    affiliation: "Zachry Department of Civil Engineering, Texas A&M University"
+version: "0.1.0"
+date-released: "2026-12-01"
+license: MIT
+keywords:
+  - reservoirs
+  - surface water extent
+  - OPERA DSWx
+  - SWOT
+  - cloud correction
+  - reservoir storage

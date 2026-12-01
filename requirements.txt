@@ -1,0 +1,21 @@
+# Versions the code was tested with (Python 3.11).
+numpy==2.3.4
+pandas==2.3.3
+scipy==1.16.3
+scikit-learn==1.7.2        # the models in models/ were saved with this version
+rasterio==1.4.3
+geopandas==1.1.1
+pyogrio
+shapely==2.1.2
+pyproj==3.7.2
+pyarrow==23.0.1
+tqdm==4.67.1
+requests==2.32.5
+pytest==9.1.1
+
+# Tutorial notebooks
+matplotlib==3.10.7
+jupyterlab
+
+# Only for the Earth Engine exports (python -m global_opera earth-engine)
+earthengine-api==1.7.16
